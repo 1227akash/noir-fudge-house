@@ -153,9 +153,14 @@ a{color:inherit;text-decoration:none}
 @keyframes rv{to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.js .rv,.js.ready .rv{animation:none!important;opacity:1;translate:0 0}.brand,.navr,.dashes i{transition:none}}
 /* themed drawer / modal */
-.drawer-bg{position:fixed;inset:0;z-index:20;background:rgba(36,22,15,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
-.drawer-bg.open{display:flex}
-.drawer{width:min(960px,100%);height:min(88vh,820px);background:var(--milk);color:var(--ink);border-radius:24px;box-shadow:0 28px 80px rgba(20,10,6,.45);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(36,22,15,.1)}
+.drawer-bg{position:fixed;inset:0;z-index:20;background:rgba(36,22,15,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .28s cubic-bezier(.16,1,.3,1)}
+.drawer-bg.open{opacity:1;pointer-events:auto}
+.drawer{width:min(960px,100%);height:min(88vh,820px);background:var(--milk);color:var(--ink);border-radius:24px;box-shadow:0 28px 80px rgba(20,10,6,.45);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(36,22,15,.1);transform:translateY(16px) scale(.98);transition:transform .32s cubic-bezier(.16,1,.3,1)}
+.drawer-bg.open .drawer{transform:translateY(0) scale(1)}
+.pill,.menu-add,.drawer-tab,.d-btn{transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .25s ease,opacity .25s ease}
+.pill:active,.menu-add:active,.d-btn:active{transform:scale(.97)}
+.made-by{position:absolute;left:50%;bottom:calc(72*var(--u));transform:translateX(-50%);font-size:max(11px,calc(15*var(--u)));letter-spacing:.08em;text-transform:uppercase;color:rgba(247,242,234,.68);pointer-events:none;white-space:nowrap}
+.m .made-by{bottom:54px;font-size:11px}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 26px;background:var(--cream);border-bottom:1px solid rgba(36,22,15,.1);flex-wrap:wrap;flex-shrink:0}
 .drawer-tabs{display:flex;gap:8px;flex-wrap:wrap}
 .drawer-tab{padding:8px 18px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);background:transparent;border:1.5px solid rgba(36,22,15,.2);transition:background-color .2s,color .2s,border-color .2s}
@@ -247,7 +252,8 @@ a{color:inherit;text-decoration:none}
       <span class="tag frost" data-t="104" style="--x:190;--y:222;--mx:27;--my:0" data-dot="392,214" data-mdot="444,244">Fresh Raspberry</span>
       <span class="tag frost" data-t="106" style="--x:1226;--y:126;--mx:73;--my:0" data-dot="1008,168" data-mdot="1012,186">White Chocolate</span>
       <a class="tag build" data-t="108" style="--x:166;--y:524;--mx:27;--my:64" href="#"><em>Build Yours</em><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></b></a>
-      <a class="tag menu2" data-t="110" style="--x:1312;--y:716;--mx:73;--my:64" href="#">See Menu<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="tag menu2" data-t="110" style="--x:1312;--y:716;--mx:73;--my:64" href="#menu" data-drawer="menu">See Menu<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+      <span class="made-by">Made by Akash</span>
     </section>
   </div>
 </div>
