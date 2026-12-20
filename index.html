@@ -152,6 +152,48 @@ a{color:inherit;text-decoration:none}
 .js.ready .rv{animation:rv 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0)*.08s + .1s)}
 @keyframes rv{to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.js .rv,.js.ready .rv{animation:none!important;opacity:1;translate:0 0}.brand,.navr,.dashes i{transition:none}}
+/* themed drawer / modal */
+.drawer-bg{position:fixed;inset:0;z-index:20;background:rgba(36,22,15,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.drawer-bg.open{display:flex}
+.drawer{width:min(960px,100%);max-height:min(88vh,820px);background:var(--milk);color:var(--ink);border-radius:24px;box-shadow:0 28px 80px rgba(20,10,6,.45);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(36,22,15,.1)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 26px;background:var(--cream);border-bottom:1px solid rgba(36,22,15,.1);flex-wrap:wrap}
+.drawer-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.drawer-tab{padding:8px 18px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);background:transparent;border:1.5px solid rgba(36,22,15,.2);transition:background-color .2s,color .2s,border-color .2s}
+.drawer-tab.active{background:var(--panel);color:var(--milk);border-color:var(--panel)}
+.drawer-right{display:flex;align-items:center;gap:12px}
+.bag-pill{padding:7px 14px;border-radius:999px;background:var(--cocoa);color:var(--milk);font-size:13px;font-weight:500}
+.drawer-close{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(36,22,15,.25);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:var(--ink)}
+.drawer-body{padding:26px;overflow-y:auto;flex:1}
+.drawer-panel{display:none}
+.drawer-panel.active{display:block}
+.d-title{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(26px,3.2vw,38px);font-weight:400;letter-spacing:-.02em;margin-bottom:6px}
+.d-sub{font-size:15px;opacity:.78;margin-bottom:22px;line-height:1.5}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.menu-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(36,22,15,.08);display:flex;flex-direction:column;box-shadow:0 4px 16px rgba(36,22,15,.06)}
+.menu-img{width:100%;height:145px;object-fit:cover;background:linear-gradient(135deg,var(--cocoa),var(--panel))}
+.menu-info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.menu-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.menu-name{font-family:"Libre Caslon Text",Georgia,serif;font-size:17px;font-weight:400}
+.menu-price{font-size:14px;font-weight:600;color:var(--panel)}
+.menu-desc{font-size:13px;opacity:.75;line-height:1.4;flex:1}
+.menu-add{margin-top:8px;padding:8px 14px;border-radius:999px;background:var(--tan);color:var(--milk);font-size:13px;font-weight:500;align-self:flex-start}
+.menu-add.added{background:var(--green)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.info-card{background:#fff;border-radius:16px;padding:20px;border:1px solid rgba(36,22,15,.08)}
+.info-card h3{font-family:"Libre Caslon Text",Georgia,serif;font-size:20px;font-weight:400;margin-bottom:8px;color:var(--panel)}
+.info-card p{font-size:14px;line-height:1.55;opacity:.85}
+.gift-card{cursor:pointer;transition:border-color .2s,transform .15s}
+.gift-card.selected{border:2px solid var(--panel);background:var(--cream)}
+.gift-note{width:100%;margin-top:16px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(36,22,15,.2);background:#fff;font:inherit;font-size:14px;resize:vertical;min-height:76px}
+.d-btn{margin-top:14px;padding:11px 24px;border-radius:999px;background:var(--panel);color:var(--milk);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.d-msg{margin-top:12px;font-size:14px;color:var(--green);font-weight:500;min-height:20px}
+.auth-box{max-width:420px;margin:0 auto;background:#fff;padding:24px;border-radius:18px;border:1px solid rgba(36,22,15,.08)}
+.auth-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.auth-field label{font-size:13px;font-weight:500}
+.auth-field input{padding:11px 14px;border-radius:10px;border:1.5px solid rgba(36,22,15,.2);font:inherit;font-size:14px;background:var(--milk)}
+.auth-toggle{margin-top:14px;font-size:13px;opacity:.8}
+.auth-toggle button{color:var(--panel);font-weight:600;text-decoration:underline}
+@media (max-width:600px){.drawer-head{padding:14px 16px}.drawer-body{padding:18px 16px}}
 </style>
 </head>
 <body>
@@ -217,9 +259,78 @@ a{color:inherit;text-decoration:none}
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
-<div class="mnav" id="mnav"><a href="#">Menu</a><a href="#">Bakery</a><a href="#">Gifts</a><a href="#">Visit</a><a href="#">Log In</a></div>
+<div class="mnav" id="mnav"><a href="#menu" data-drawer="menu">Menu</a><a href="#bakery" data-drawer="bakery">Bakery</a><a href="#gifts" data-drawer="gifts">Gifts</a><a href="#visit" data-drawer="visit">Visit</a><a href="#login" data-drawer="login">Log In</a></div>
 <div class="dashes" id="dashes" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-<a class="chat" href="#" aria-label="Chat with us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.6C4.5 14.6 3.5 12.9 3.5 11c0-3.9 3.8-7 8.5-7z"/></svg></a>
+<a class="chat" href="#visit" data-drawer="visit" aria-label="Chat with us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.6C4.5 14.6 3.5 12.9 3.5 11c0-3.9 3.8-7 8.5-7z"/></svg></a>
+
+<div class="drawer-bg" id="drawerBg" role="dialog" aria-modal="true" aria-label="Noir & Co">
+  <div class="drawer">
+    <div class="drawer-head">
+      <div class="drawer-tabs" id="drawerTabs">
+        <button class="drawer-tab active" data-tab="menu">Menu</button>
+        <button class="drawer-tab" data-tab="bakery">Bakery</button>
+        <button class="drawer-tab" data-tab="gifts">Gifts</button>
+        <button class="drawer-tab" data-tab="visit">Visit</button>
+        <button class="drawer-tab" data-tab="login">Log In</button>
+      </div>
+      <div class="drawer-right">
+        <span class="bag-pill" id="bagPill">Bag: 0</span>
+        <button class="drawer-close" id="drawerClose" aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-panel active" id="tab-menu">
+        <h2 class="d-title">The Midnight Menu</h2>
+        <p class="d-sub">Baked daily in cast-iron presses, served warm with slow-churned vanilla bean ice cream.</p>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+      <div class="drawer-panel" id="tab-bakery">
+        <h2 class="d-title">Our Bakery</h2>
+        <p class="d-sub">Small-batch fudge brownies crafted from 72% single-origin cocoa, browned Normandy butter, and flaky sea salt.</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>Cast-Iron Craft</h3><p>Every Midnight Fudge brownie is pressed to order in seasoned cast iron for a crisp caramelized edge and molten center.</p></div>
+          <div class="info-card"><h3>Slow-Churned Cream</h3><p>Our Madagascar vanilla bean ice cream is churned in-house every morning for a dense, silky scoop that melts into warm fudge.</p></div>
+          <div class="info-card"><h3>Flagship Kitchen</h3><p>42 Rue du Cacao, SoHo<br>New York, NY 10012<br>Fresh batches at 11 AM, 3 PM &amp; 7 PM.</p></div>
+        </div>
+      </div>
+      <div class="drawer-panel" id="tab-gifts">
+        <h2 class="d-title">Gifts &amp; Packaging</h2>
+        <p class="d-sub">Send warm-at-home Midnight Fudge boxes wrapped in our signature Noir &amp; Co keepsake packaging.</p>
+        <div class="info-grid" id="giftGrid">
+          <div class="info-card gift-card selected" data-gift="Velvet Ribbon Tin ($12)"><h3>Velvet Ribbon Tin</h3><p>Matte cocoa tin tied with burgundy grosgrain ribbon. Fits 4 brownies.</p></div>
+          <div class="info-card gift-card" data-gift="Cedarwood Keepsake Box ($24)"><h3>Cedarwood Keepsake Box</h3><p>Engraved wooden box with gold-foil seal and insulated travel sleeve.</p></div>
+          <div class="info-card gift-card" data-gift="Midnight Wax-Sealed Duo ($16)"><h3>Midnight Wax-Sealed Duo</h3><p>Two-piece tasting box sealed in deep berry wax with tasting cards.</p></div>
+          <div class="info-card gift-card" data-gift="Custom Monogram Sleeve ($8)"><h3>Custom Monogram Sleeve</h3><p>Cream linen sleeve stamped in gold with your recipient's initials.</p></div>
+        </div>
+        <textarea class="gift-note" id="giftNote" placeholder="Add a handwritten gift note..."></textarea>
+        <button class="d-btn" id="saveGiftBtn">Save Gift Selection</button>
+        <div class="d-msg" id="giftMsg"></div>
+      </div>
+      <div class="drawer-panel" id="tab-visit">
+        <h2 class="d-title">Visit Noir &amp; Co</h2>
+        <p class="d-sub">Walk in for warm cast-iron service, or pick up pre-ordered gift boxes at the counter.</p>
+        <div class="info-grid">
+          <div class="info-card"><h3>Location</h3><p><strong>Noir &amp; Co — Fudge House</strong><br>42 Rue du Cacao, SoHo<br>New York, NY 10012<br><br>Subway: Prince St (R/W) · Spring St (6)</p></div>
+          <div class="info-card"><h3>Hours</h3><p>Mon – Thu: 11:00 AM – 10:00 PM<br>Fri – Sat: 11:00 AM – 12:00 AM<br>Sunday: 12:00 PM – 9:00 PM</p></div>
+          <div class="info-card"><h3>Contact &amp; Pickup</h3><p>hello@noircofudge.com<br>+1 (212) 555-0194<br><br>Counter pickup ready in 15 mins.</p></div>
+        </div>
+      </div>
+      <div class="drawer-panel" id="tab-login">
+        <div class="auth-box">
+          <h2 class="d-title" id="authTitle">Welcome Back</h2>
+          <p class="d-sub" id="authSub">Sign in to manage your fudge orders and saved gift boxes.</p>
+          <form id="authForm">
+            <div class="auth-field"><label for="authEmail">Email</label><input id="authEmail" type="email" required placeholder="you@example.com"></div>
+            <div class="auth-field"><label for="authPass">Password</label><input id="authPass" type="password" required minlength="6" placeholder="At least 6 characters"></div>
+            <button class="d-btn" type="submit" id="authSubmit">Log In</button>
+            <div class="d-msg" id="authMsg"></div>
+          </form>
+          <p class="auth-toggle"><span id="authToggleText">New to Noir &amp; Co?</span> <button type="button" id="authToggleBtn">Create an account</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 (()=>{
@@ -386,6 +497,68 @@ addEventListener('resize',layout);if(window.ResizeObserver)new ResizeObserver(()
 layout();apply(fOf(cur));requestAnimationFrame(tick);
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{placeLines();lastF=-1;need=true;});
 const go=()=>root.classList.add('ready');(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,1500);
+// Drawer & interactive sections
+const MENU_ITEMS=[
+  {name:'Midnight Fudge',price:'$14',desc:'Warm cast-iron 72% cocoa brownie, vanilla bean scoop & hot fudge pour.',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'},
+  {name:'Raspberry Velvet',price:'$16',desc:'Dark cocoa fudge topped with fresh raspberries and white chocolate shards.',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'},
+  {name:'Brown Butter Pecan',price:'$15',desc:'Toasted Normandy brown butter brownie with caramelized pecans & sea salt.',img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80'},
+  {name:'Espresso Molten',price:'$15',desc:'Single-origin espresso-infused fudge with slow-churned sweet cream.',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'},
+  {name:'Salted Caramel Pour',price:'$16',desc:'Warm fudge brownie drowned in flaky Maldon sea-salt caramel.',img:'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=600&q=80'},
+  {name:'White Choc Shavings',price:'$15',desc:'Double-dark brownie crowned with ivory curls and Madagascar vanilla.',img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80'},
+  {name:'Noir Tasting Flight',price:'$28',desc:'Four miniature cast-iron squares with three dipping sauces.',img:'https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=600&q=80'},
+  {name:'Cold Brew Affogato',price:'$12',desc:'Slow-churned vanilla bean scoop over house nitro cold brew.',img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'}
+];
+const drawerBg=document.getElementById('drawerBg'),drawerTabs=document.getElementById('drawerTabs'),bagPill=document.getElementById('bagPill'),menuGrid=document.getElementById('menuGrid');
+let bagCount=0;
+menuGrid.innerHTML=MENU_ITEMS.map((item,i)=>`<div class="menu-card"><img class="menu-img" src="${item.img}" alt="${item.name}" loading="lazy"><div class="menu-info"><div class="menu-top"><span class="menu-name">${item.name}</span><span class="menu-price">${item.price}</span></div><p class="menu-desc">${item.desc}</p><button class="menu-add" data-idx="${i}">+ Add to Bag</button></div></div>`).join('');
+menuGrid.addEventListener('click',e=>{const b=e.target.closest('.menu-add');if(!b)return;bagCount++;bagPill.textContent='Bag: '+bagCount;b.textContent='Added ✓';b.classList.add('added');setTimeout(()=>{b.textContent='+ Add to Bag';b.classList.remove('added');},1100);});
+function openDrawer(tab){
+  drawerBg.classList.add('open');
+  mnav.classList.remove('open');mb.setAttribute('aria-expanded','false');
+  drawerTabs.querySelectorAll('.drawer-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+  document.querySelectorAll('.drawer-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tab));
+}
+function closeDrawer(){drawerBg.classList.remove('open');}
+document.getElementById('drawerClose').addEventListener('click',closeDrawer);
+drawerBg.addEventListener('click',e=>{if(e.target===drawerBg)closeDrawer();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+drawerTabs.addEventListener('click',e=>{const t=e.target.closest('.drawer-tab');if(t)openDrawer(t.dataset.tab);});
+document.querySelectorAll('[data-drawer]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openDrawer(el.dataset.drawer);}));
+document.querySelector('.navr .login')?.addEventListener('click',e=>{e.preventDefault();openDrawer('login');});
+document.querySelector('.navr .signup')?.addEventListener('click',e=>{e.preventDefault();setAuthMode(true);openDrawer('login');});
+document.querySelector('.s1 .pill')?.addEventListener('click',e=>{e.preventDefault();openDrawer('menu');});
+document.querySelector('.see')?.addEventListener('click',e=>{e.preventDefault();openDrawer('menu');});
+document.querySelector('.build')?.addEventListener('click',e=>{e.preventDefault();openDrawer('gifts');});
+
+// Gifts
+let selectedGift='Velvet Ribbon Tin ($12)';
+document.getElementById('giftGrid').addEventListener('click',e=>{
+  const c=e.target.closest('.gift-card');if(!c)return;
+  document.querySelectorAll('.gift-card').forEach(x=>x.classList.remove('selected'));
+  c.classList.add('selected');selectedGift=c.dataset.gift;
+});
+document.getElementById('saveGiftBtn').addEventListener('click',()=>{
+  const note=document.getElementById('giftNote').value.trim();
+  document.getElementById('giftMsg').textContent='Saved: '+selectedGift+(note?' with your gift note.':'');
+});
+
+// Auth
+let isSignUp=false;
+function setAuthMode(signUp){
+  isSignUp=signUp;
+  document.getElementById('authTitle').textContent=signUp?'Create Account':'Welcome Back';
+  document.getElementById('authSub').textContent=signUp?'Join Noir & Co for priority warm-batch pickups and gift tracking.':'Sign in to manage your fudge orders and saved gift boxes.';
+  document.getElementById('authSubmit').textContent=signUp?'Sign Up':'Log In';
+  document.getElementById('authToggleText').textContent=signUp?'Already have an account?':'New to Noir & Co?';
+  document.getElementById('authToggleBtn').textContent=signUp?'Log In':'Create an account';
+  document.getElementById('authMsg').textContent='';
+}
+document.getElementById('authToggleBtn').addEventListener('click',()=>setAuthMode(!isSignUp));
+document.getElementById('authForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=document.getElementById('authEmail').value.trim();
+  document.getElementById('authMsg').textContent=(isSignUp?'Account created for ':'Signed in as ')+email+' ✓';
+});
 })();
 </script>
 </body>
