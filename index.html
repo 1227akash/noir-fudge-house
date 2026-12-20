@@ -256,6 +256,11 @@ a{color:inherit;text-decoration:none}
 .bill-box{background:var(--cream);padding:16px 18px;border-radius:16px;border:1px solid rgba(36,22,15,.1)}
 .bill-line{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
 .bill-total{display:flex;justify-content:space-between;font-size:17px;font-weight:600;color:var(--panel);padding-top:8px;margin-top:8px;border-top:1px solid rgba(36,22,15,.15)}
+.opt-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.opt-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:var(--cream);border:1px solid rgba(36,22,15,.12);cursor:pointer;transition:transform .15s ease,background-color .2s ease}
+.opt-row:hover{background:var(--panel);color:var(--milk);transform:translateX(3px)}
+.opt-row span{font-family:"Libre Caslon Text",Georgia,serif;font-size:16px}
+.opt-row b{font-size:13px;font-weight:600}
 .order-celebrate{margin-top:16px;padding:22px 18px;border-radius:18px;background:linear-gradient(135deg,var(--cocoa),var(--panel));color:var(--milk);text-align:center;position:relative;overflow:hidden;animation:popIn .4s cubic-bezier(.16,1,.3,1)}
 @keyframes popIn{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
 .order-check{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--milk);font-size:24px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -269,6 +274,14 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+<div class="item-modal-bg" id="optModalBg" role="dialog" aria-modal="true" aria-label="Choose option">
+  <div class="item-modal" style="padding:22px">
+    <button class="item-modal-close" id="optModalClose" aria-label="Close">&times;</button>
+    <h3 class="item-modal-title" id="optModalTitle" style="margin-bottom:4px"></h3>
+    <p class="d-sub" id="optModalSub" style="margin-bottom:12px"></p>
+    <div class="opt-list" id="optList"></div>
+  </div>
+</div>
 <script>document.documentElement.classList.add('js')</script>
 <div class="spacer" id="spacer"></div>
 <div class="stage" id="stage">
@@ -443,6 +456,14 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
+<div class="item-modal-bg" id="optModalBg" role="dialog" aria-modal="true" aria-label="Choose option">
+  <div class="item-modal" style="padding:22px">
+    <button class="item-modal-close" id="optModalClose" aria-label="Close">&times;</button>
+    <h3 class="item-modal-title" id="optModalTitle" style="margin-bottom:4px"></h3>
+    <p class="d-sub" id="optModalSub" style="margin-bottom:12px"></p>
+    <div class="opt-list" id="optList"></div>
+  </div>
+</div>
 <script>
 (()=>{
 const VIDEO='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261220_190106_71a79d2e-759d-47fb-8a04-43e10ca204bb.mp4';
@@ -776,12 +797,47 @@ itemModalBg.addEventListener('click',e=>{if(e.target===itemModalBg)itemModalBg.c
 document.getElementById('itemModalAdd').addEventListener('click',()=>{if(modalItem){addToBag(modalItem);itemModalBg.classList.remove('open');}});
 document.getElementById('bagNav').addEventListener('click',()=>openDrawer('bag'));
 bagPill.addEventListener('click',()=>openDrawer('bag'));
+const OPT_DATA={
+  flavor:{title:'Choose Your Flavor',sub:'Select a freshly baked fudge base to add to your bag:',items:[
+    {name:'Madagascar Vanilla Bean',price:'$14',desc:'Real vanilla bean scoop over warm fudge',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'},
+    {name:'72% Dark Cocoa Fudge',price:'$15',desc:'Extra dark single-origin cocoa',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'},
+    {name:'Salted Caramel Swirl',price:'$15',desc:'Flaky Maldon sea-salt caramel pour',img:'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=600&q=80'},
+    {name:'Pistachio Rose Fudge',price:'$17',desc:'Roasted Sicilian pistachio & rosewater',img:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80'}
+  ]},
+  style:{title:'Choose Your Style',sub:'Pick how you want your Slow Churned dessert served:',items:[
+    {name:'Slow-Churned Scoop',price:'$14',desc:'Classic warm brownie + vanilla scoop',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'},
+    {name:'Double Molten Pour',price:'$16',desc:'Extra hot fudge cascade over ice cream',img:'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=600&q=80'},
+    {name:'Cast-Iron Skillet',price:'$18',desc:'Served sizzling in mini cast iron',img:'https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=600&q=80'},
+    {name:'Affogato Style',price:'$15',desc:'Drowned in hot house espresso',img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'}
+  ]}
+};
+const optModalBg=document.getElementById('optModalBg'),optList=document.getElementById('optList');
+function openOptModal(type,customLabel){
+  const d=OPT_DATA[type];
+  document.getElementById('optModalTitle').textContent=customLabel?customLabel+' — '+d.title:d.title;
+  document.getElementById('optModalSub').textContent=d.sub;
+  optList.innerHTML=d.items.map((it,i)=>`<div class="opt-row" data-type="${type}" data-idx="${i}"><span>${it.name}</span><b>${it.price} · + Add</b></div>`).join('');
+  optModalBg.classList.add('open');
+}
+document.getElementById('optModalClose').addEventListener('click',()=>optModalBg.classList.remove('open'));
+optModalBg.addEventListener('click',e=>{if(e.target===optModalBg)optModalBg.classList.remove('open');});
+optList.addEventListener('click',e=>{
+  const r=e.target.closest('.opt-row');if(!r)return;
+  const it=OPT_DATA[r.dataset.type].items[+r.dataset.idx];
+  addToBag(it);renderMenu();optModalBg.classList.remove('open');
+});
 document.querySelectorAll('.s2 .tog button, .s2 .pill2').forEach(btn=>{
   btn.addEventListener('click',e=>{
     e.preventDefault();
     const tog=btn.closest('.tog');
-    if(tog){tog.querySelectorAll('button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');}
-    else{openDrawer('menu');}
+    if(tog){
+      tog.querySelectorAll('button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');
+      const isLeft=!!btn.closest('.s2l');
+      openOptModal(isLeft?'flavor':'style',btn.textContent.trim());
+    }else{
+      const isLeft=!!btn.closest('.s2l');
+      openOptModal(isLeft?'flavor':'style');
+    }
   });
 });
 function openDrawer(tab){
