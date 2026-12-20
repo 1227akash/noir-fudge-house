@@ -191,7 +191,9 @@ a{color:inherit;text-decoration:none}
 .menu-grid::-webkit-scrollbar{display:none}
 .menu-card{scroll-snap-align:center;background:#fff8f0;border-radius:20px;padding:12px;border:1px solid rgba(36,22,15,.08);display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(36,22,15,.1);transform-style:preserve-3d;transition:transform .32s cubic-bezier(.16,1,.3,1),box-shadow .32s ease;cursor:pointer}
 .menu-card:hover{transform:translateY(-10px) rotateX(6deg) rotateY(-4deg) scale(1.04) !important;box-shadow:0 24px 44px rgba(36,22,15,.2)}
-.menu-arch{width:100%;height:145px;border-radius:999px 999px 14px 14px;overflow:hidden;background:linear-gradient(135deg,var(--cocoa),var(--panel));margin-bottom:10px;transform:translateZ(18px);box-shadow:0 8px 18px rgba(36,22,15,.14)}
+.menu-arch{position:relative;width:100%;height:145px;border-radius:999px 999px 14px 14px;overflow:hidden;background:linear-gradient(135deg,var(--cocoa),var(--panel));margin-bottom:10px;transform:translateZ(18px);box-shadow:0 8px 18px rgba(36,22,15,.14)}
+.top-tag{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--panel);color:var(--milk);font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap}
+.gift-img{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block;background:var(--cocoa)}
 .menu-img{width:100%;height:100%;object-fit:cover;display:block}
 .menu-info{display:flex;flex-direction:column;gap:4px;flex:1}
 .menu-name{font-family:"Libre Caslon Text",Georgia,serif;font-size:16px;font-weight:400;color:var(--ink)}
@@ -374,10 +376,10 @@ a{color:inherit;text-decoration:none}
         <h2 class="d-title">Gifts &amp; Packaging</h2>
         <p class="d-sub">Send warm-at-home Midnight Fudge boxes wrapped in our signature Noir &amp; Co keepsake packaging.</p>
         <div class="info-grid" id="giftGrid">
-          <div class="info-card gift-card selected" data-gift="Velvet Ribbon Tin ($12)"><h3>Velvet Ribbon Tin</h3><p>Matte cocoa tin tied with burgundy grosgrain ribbon. Fits 4 brownies.</p></div>
-          <div class="info-card gift-card" data-gift="Cedarwood Keepsake Box ($24)"><h3>Cedarwood Keepsake Box</h3><p>Engraved wooden box with gold-foil seal and insulated travel sleeve.</p></div>
-          <div class="info-card gift-card" data-gift="Midnight Wax-Sealed Duo ($16)"><h3>Midnight Wax-Sealed Duo</h3><p>Two-piece tasting box sealed in deep berry wax with tasting cards.</p></div>
-          <div class="info-card gift-card" data-gift="Custom Monogram Sleeve ($8)"><h3>Custom Monogram Sleeve</h3><p>Cream linen sleeve stamped in gold with your recipient's initials.</p></div>
+          <div class="info-card gift-card selected" data-gift="Velvet Ribbon Tin ($12)"><img class="gift-img" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=500&q=80" alt="Velvet Ribbon Tin"><h3>Velvet Ribbon Tin</h3><p>Matte cocoa tin tied with burgundy grosgrain ribbon. Fits 4 brownies.</p></div>
+          <div class="info-card gift-card" data-gift="Cedarwood Keepsake Box ($24)"><img class="gift-img" src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=500&q=80" alt="Cedarwood Keepsake Box"><h3>Cedarwood Keepsake Box</h3><p>Engraved wooden box with gold-foil seal and insulated travel sleeve.</p></div>
+          <div class="info-card gift-card" data-gift="Midnight Wax-Sealed Duo ($16)"><img class="gift-img" src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=500&q=80" alt="Midnight Wax-Sealed Duo"><h3>Midnight Wax-Sealed Duo</h3><p>Two-piece tasting box sealed in deep berry wax with tasting cards.</p></div>
+          <div class="info-card gift-card" data-gift="Custom Monogram Sleeve ($8)"><img class="gift-img" src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=500&q=80" alt="Custom Monogram Sleeve"><h3>Custom Monogram Sleeve</h3><p>Cream linen sleeve stamped in gold with your recipient's initials.</p></div>
         </div>
         <textarea class="gift-note" id="giftNote" placeholder="Add a handwritten gift note..."></textarea>
         <button class="d-btn" id="saveGiftBtn">Save Gift Selection</button>
@@ -606,8 +608,8 @@ layout();apply(fOf(cur));requestAnimationFrame(tick);
 const go=()=>root.classList.add('ready');(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,1500);
 // Drawer & interactive sections
 const MENU_ITEMS=[
-  {name:'Midnight Fudge',cat:'fudge',price:'$14',desc:'Warm cast-iron 72% cocoa brownie, vanilla bean scoop & hot fudge pour.',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'},
-  {name:'Raspberry Velvet',cat:'fudge',price:'$16',desc:'Dark cocoa fudge topped with fresh raspberries and white chocolate shards.',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'},
+  {name:'Midnight Fudge',cat:'fudge',top:true,price:'$14',desc:'Warm cast-iron 72% cocoa brownie, vanilla bean scoop & hot fudge pour.',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'},
+  {name:'Raspberry Velvet',cat:'fudge',top:true,price:'$16',desc:'Dark cocoa fudge topped with fresh raspberries and white chocolate shards.',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'},
   {name:'Brown Butter Pecan',cat:'fudge',price:'$15',desc:'Toasted Normandy brown butter brownie with caramelized pecans & sea salt.',img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80'},
   {name:'Espresso Molten',cat:'cakes',price:'$15',desc:'Single-origin espresso-infused fudge cake with slow-churned sweet cream.',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'},
   {name:'Salted Caramel Pour',cat:'cakes',price:'$16',desc:'Warm fudge cake drowned in flaky Maldon sea-salt caramel.',img:'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=600&q=80'},
@@ -627,7 +629,11 @@ const MENU_ITEMS=[
   {name:'Molten Lava Cake',cat:'cakes',price:'$18',desc:'Warm dark chocolate cake with a flowing bittersweet fudge core.',img:'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=600&q=80'},
   {name:'Cardamom Chai Latte',cat:'drinks',price:'$8',desc:'Freshly crushed green cardamom & Assam tea with steamed milk.',img:'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80'},
   {name:'Orange Zest Noir',cat:'fudge',price:'$15',desc:'Candied blood orange peel over bittersweet midnight fudge.',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'},
-  {name:'Butterscotch Croissant',cat:'cakes',price:'$11',desc:'Flaky laminated pastry glazed with warm brown-butter fudge.',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80'}
+  {name:'Butterscotch Croissant',cat:'cakes',price:'$11',desc:'Flaky laminated pastry glazed with warm brown-butter fudge.',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80'},
+  {name:'Belgian Mocha',cat:'drinks',top:true,price:'$11',desc:'Velvety dark chocolate melted into double espresso & steamed milk.',img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80'},
+  {name:'Salted Caramel Latte',cat:'drinks',price:'$10',desc:'House-pulled espresso with sea-salt caramel & silky microfoam.',img:'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80'},
+  {name:'Vanilla Bean Cold Foam',cat:'drinks',top:true,price:'$11',desc:'Slow-steeped cold brew crowned with Madagascar vanilla cream.',img:'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80'},
+  {name:'Artisan Matcha Tonic',cat:'drinks',price:'$10',desc:'Ceremonial Uji matcha whisked over sparkling botanical tonic.',img:'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80'}
 ];
 const drawerBg=document.getElementById('drawerBg'),drawerTabs=document.getElementById('drawerTabs'),bagPill=document.getElementById('bagPill'),bagBadge=document.getElementById('bagCountBadge'),menuGrid=document.getElementById('menuGrid'),bagContent=document.getElementById('bagContent');
 const itemModalBg=document.getElementById('itemModalBg');
@@ -703,7 +709,7 @@ function renderMenu(){
   const list=activeCat==='all'?MENU_ITEMS:MENU_ITEMS.filter(x=>x.cat===activeCat);
   menuGrid.innerHTML=list.map(item=>{
     const q=bag[item.name]?bag[item.name].qty:0;
-    return `<div class="menu-card" data-name="${item.name}"><div class="menu-arch"><img class="menu-img" src="${item.img}" alt="${item.name}" loading="lazy"></div><div class="menu-info"><div class="menu-name">${item.name}</div><p class="menu-desc">${item.desc}</p><div class="menu-foot"><span class="menu-price">${item.price}</span><div class="menu-stepper"><button data-step="dec" data-name="${item.name}" aria-label="Remove one">−</button><span>${q}</span><button data-step="inc" data-name="${item.name}" aria-label="Add one">+</button></div></div></div></div>`;
+    return `<div class="menu-card" data-name="${item.name}"><div class="menu-arch"><img class="menu-img" src="${item.img}" alt="${item.name}" loading="lazy">${item.top?'<span class="top-tag">Top Selling</span>':''}</div><div class="menu-info"><div class="menu-name">${item.name}</div><p class="menu-desc">${item.desc}</p><div class="menu-foot"><span class="menu-price">${item.price}</span><div class="menu-stepper"><button data-step="dec" data-name="${item.name}" aria-label="Remove one">−</button><span>${q}</span><button data-step="inc" data-name="${item.name}" aria-label="Add one">+</button></div></div></div></div>`;
   }).join('');
 }
 renderMenu();
