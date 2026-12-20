@@ -152,6 +152,14 @@ a{color:inherit;text-decoration:none}
 .js.ready .rv{animation:rv 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0)*.08s + .1s)}
 @keyframes rv{to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.js .rv,.js.ready .rv{animation:none!important;opacity:1;translate:0 0}.brand,.navr,.dashes i{transition:none}}
+.navr .bag-nav{position:relative;width:calc(58*var(--u));height:calc(58*var(--u));min-width:32px;min-height:32px;border:1.5px solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease}
+.navr .bag-nav:active{transform:scale(.94)}
+.navr .bag-nav svg{width:46%;height:46%}
+.bag-count{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--panel);color:var(--milk);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.bag-count.bump{transform:scale(1.25)}
+.m .navr .bag-nav{width:36px;height:36px}
+.hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 54% 48%,rgba(183,141,99,.24) 0%,rgba(117,39,47,.08) 42%,transparent 72%);mix-blend-mode:multiply}
+.s1::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(36,22,15,.14)}
 /* themed drawer / modal */
 .drawer-bg{position:fixed;inset:0;z-index:20;background:rgba(36,22,15,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .28s cubic-bezier(.16,1,.3,1)}
 .drawer-bg.open{opacity:1;pointer-events:auto}
@@ -173,15 +181,20 @@ a{color:inherit;text-decoration:none}
 .drawer-panel.active{display:block}
 .d-title{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(26px,3.2vw,38px);font-weight:400;letter-spacing:-.02em;margin-bottom:6px}
 .d-sub{font-size:15px;opacity:.78;margin-bottom:22px;line-height:1.5}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-.menu-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(36,22,15,.08);display:flex;flex-direction:column;box-shadow:0 4px 16px rgba(36,22,15,.06)}
-.menu-img{width:100%;height:145px;object-fit:cover;background:linear-gradient(135deg,var(--cocoa),var(--panel))}
-.menu-info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.menu-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.menu-name{font-family:"Libre Caslon Text",Georgia,serif;font-size:17px;font-weight:400}
+.menu-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.menu-cat{padding:7px 16px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid rgba(36,22,15,.18);color:var(--ink);background:#fff;transition:all .2s ease}
+.menu-cat.active{background:var(--cocoa);color:var(--milk);border-color:var(--cocoa)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:18px}
+.menu-card{background:#fff8f0;border-radius:20px;padding:12px;border:1px solid rgba(36,22,15,.08);display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(36,22,15,.06);transition:transform .22s ease,box-shadow .22s ease}
+.menu-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(36,22,15,.11)}
+.menu-arch{width:100%;height:145px;border-radius:999px 999px 14px 14px;overflow:hidden;background:linear-gradient(135deg,var(--cocoa),var(--panel));margin-bottom:10px}
+.menu-img{width:100%;height:100%;object-fit:cover;display:block}
+.menu-info{display:flex;flex-direction:column;gap:4px;flex:1}
+.menu-name{font-family:"Libre Caslon Text",Georgia,serif;font-size:16px;font-weight:400;color:var(--ink)}
+.menu-desc{font-size:12px;opacity:.72;line-height:1.4;flex:1;margin-bottom:6px}
+.menu-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
 .menu-price{font-size:14px;font-weight:600;color:var(--panel)}
-.menu-desc{font-size:13px;opacity:.75;line-height:1.4;flex:1}
-.menu-add{margin-top:8px;padding:8px 14px;border-radius:999px;background:var(--tan);color:var(--milk);font-size:13px;font-weight:500;align-self:flex-start}
+.menu-add{width:34px;height:34px;border-radius:50%;background:var(--tan);color:var(--milk);display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}
 .menu-add.added{background:var(--green)}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .info-card{background:#fff;border-radius:16px;padding:20px;border:1px solid rgba(36,22,15,.08)}
@@ -192,12 +205,24 @@ a{color:inherit;text-decoration:none}
 .gift-note{width:100%;margin-top:16px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(36,22,15,.2);background:#fff;font:inherit;font-size:14px;resize:vertical;min-height:76px}
 .d-btn{margin-top:14px;padding:11px 24px;border-radius:999px;background:var(--panel);color:var(--milk);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
 .d-msg{margin-top:12px;font-size:14px;color:var(--green);font-weight:500;min-height:20px}
-.auth-box{max-width:420px;margin:0 auto;background:#fff;padding:24px;border-radius:18px;border:1px solid rgba(36,22,15,.08)}
-.auth-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.auth-field label{font-size:13px;font-weight:500}
-.auth-field input{padding:11px 14px;border-radius:10px;border:1.5px solid rgba(36,22,15,.2);font:inherit;font-size:14px;background:var(--milk)}
-.auth-toggle{margin-top:14px;font-size:13px;opacity:.8}
-.auth-toggle button{color:var(--panel);font-weight:600;text-decoration:underline}
+.auth-box{max-width:400px;margin:0 auto;background:#91725d;color:var(--milk);border-radius:26px;overflow:hidden;box-shadow:0 18px 45px rgba(36,22,15,.22)}
+.auth-hero{position:relative;height:165px;background:url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80') center/cover}
+.auth-hero::after{content:"";position:absolute;inset:auto 0 -1px 0;height:44px;background:#91725d;border-radius:50% 50% 0 0 / 100% 100% 0 0;transform:scaleX(1.15)}
+.auth-inner{padding:8px 26px 26px}
+.auth-tabs{display:flex;justify-content:center;gap:34px;margin-bottom:22px}
+.auth-tab{font-size:16px;font-weight:600;color:rgba(247,242,234,.6);padding-bottom:6px;border-bottom:2.5px solid transparent;transition:all .2s ease}
+.auth-tab.active{color:var(--milk);border-bottom-color:var(--milk)}
+.auth-field{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid rgba(58,29,17,.55);padding:10px 2px;margin-bottom:14px}
+.auth-field svg{width:17px;height:17px;opacity:.85;flex-shrink:0;color:var(--cocoa)}
+.auth-field input{width:100%;background:transparent;border:none;outline:none;color:var(--milk);font:inherit;font-size:14px}
+.auth-field input::placeholder{color:rgba(247,242,234,.7)}
+.auth-submit{width:100%;margin-top:10px;padding:12px;border-radius:999px;background:linear-gradient(180deg,#593827,#3a1d11);color:var(--milk);font-size:15px;font-weight:600;box-shadow:0 8px 18px rgba(36,22,15,.25)}
+.auth-forgot{display:block;text-align:center;margin-top:12px;font-size:12px;color:rgba(247,242,234,.85)}
+.auth-or{display:flex;align-items:center;gap:12px;margin:14px 0 10px;font-size:12px;opacity:.75}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:rgba(58,29,17,.45)}
+.auth-social{display:flex;justify-content:center;gap:18px}
+.auth-soc-btn{width:34px;height:34px;border-radius:50%;background:rgba(58,29,17,.35);color:var(--milk);font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.auth-box .d-msg{color:#f5e9d9;text-align:center}
 @media (max-width:600px){.drawer-head{padding:14px 16px}.drawer-body{padding:18px 16px}}
 </style>
 </head>
@@ -206,7 +231,7 @@ a{color:inherit;text-decoration:none}
 <div class="spacer" id="spacer"></div>
 <div class="stage" id="stage">
   <div class="bgs">
-    <div class="layer b1" id="b1"><div class="giant" aria-hidden="true">FUDGE.</div></div>
+    <div class="layer b1" id="b1"><div class="hero-glow"></div><div class="giant" aria-hidden="true">FUDGE.</div></div>
     <div class="layer" id="b2"><div class="panel"></div></div>
     <div class="layer b3" id="b3"></div>
     <div class="layer b4" id="b4"></div>
@@ -262,6 +287,7 @@ a{color:inherit;text-decoration:none}
   <div class="navr" id="navr">
     <a class="login" href="#">Log In</a>
     <a class="signup" href="#">Sign Up</a>
+    <button class="bag-nav" id="bagNav" aria-label="Open bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="bag-count" id="bagCountBadge">0</span></button>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
@@ -286,8 +312,14 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="drawer-body">
       <div class="drawer-panel active" id="tab-menu">
-        <h2 class="d-title">The Midnight Menu</h2>
+        <h2 class="d-title">Our Menu</h2>
         <p class="d-sub">Baked daily in cast-iron presses, served warm with slow-churned vanilla bean ice cream.</p>
+        <div class="menu-cats" id="menuCats">
+          <button class="menu-cat active" data-cat="all">All</button>
+          <button class="menu-cat" data-cat="fudge">Fudge</button>
+          <button class="menu-cat" data-cat="cakes">Cakes</button>
+          <button class="menu-cat" data-cat="drinks">Drinks</button>
+        </div>
         <div class="menu-grid" id="menuGrid"></div>
       </div>
       <div class="drawer-panel" id="tab-bakery">
@@ -323,15 +355,26 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="drawer-panel" id="tab-login">
         <div class="auth-box">
-          <h2 class="d-title" id="authTitle">Welcome Back</h2>
-          <p class="d-sub" id="authSub">Sign in to manage your fudge orders and saved gift boxes.</p>
-          <form id="authForm">
-            <div class="auth-field"><label for="authEmail">Email</label><input id="authEmail" type="email" required placeholder="you@example.com"></div>
-            <div class="auth-field"><label for="authPass">Password</label><input id="authPass" type="password" required minlength="6" placeholder="At least 6 characters"></div>
-            <button class="d-btn" type="submit" id="authSubmit">Log In</button>
-            <div class="d-msg" id="authMsg"></div>
-          </form>
-          <p class="auth-toggle"><span id="authToggleText">New to Noir &amp; Co?</span> <button type="button" id="authToggleBtn">Create an account</button></p>
+          <div class="auth-hero"></div>
+          <div class="auth-inner">
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab active" id="tabSignIn">Sign In</button>
+              <button type="button" class="auth-tab" id="tabSignUp">Sign Up</button>
+            </div>
+            <form id="authForm">
+              <div class="auth-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="authEmail" type="email" required placeholder="Email Address:"></div>
+              <div class="auth-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="authPass" type="password" required minlength="6" placeholder="Password:"></div>
+              <div class="auth-field" id="authConfirmWrap" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="authConfirm" type="password" placeholder="Confirm Password:"></div>
+              <button class="d-btn auth-submit" type="submit" id="authSubmit">Sign In</button>
+              <div class="d-msg" id="authMsg"></div>
+            </form>
+            <a href="#forgot" class="auth-forgot" id="authForgot">Forgot Password?</a>
+            <div class="auth-or">or</div>
+            <div class="auth-social">
+              <button type="button" class="auth-soc-btn" data-soc="Facebook">f</button>
+              <button type="button" class="auth-soc-btn" data-soc="Google">G</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -505,19 +548,43 @@ layout();apply(fOf(cur));requestAnimationFrame(tick);
 const go=()=>root.classList.add('ready');(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,1500);
 // Drawer & interactive sections
 const MENU_ITEMS=[
-  {name:'Midnight Fudge',price:'$14',desc:'Warm cast-iron 72% cocoa brownie, vanilla bean scoop & hot fudge pour.',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'},
-  {name:'Raspberry Velvet',price:'$16',desc:'Dark cocoa fudge topped with fresh raspberries and white chocolate shards.',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'},
-  {name:'Brown Butter Pecan',price:'$15',desc:'Toasted Normandy brown butter brownie with caramelized pecans & sea salt.',img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80'},
-  {name:'Espresso Molten',price:'$15',desc:'Single-origin espresso-infused fudge with slow-churned sweet cream.',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'},
-  {name:'Salted Caramel Pour',price:'$16',desc:'Warm fudge brownie drowned in flaky Maldon sea-salt caramel.',img:'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=600&q=80'},
-  {name:'White Choc Shavings',price:'$15',desc:'Double-dark brownie crowned with ivory curls and Madagascar vanilla.',img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80'},
-  {name:'Noir Tasting Flight',price:'$28',desc:'Four miniature cast-iron squares with three dipping sauces.',img:'https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=600&q=80'},
-  {name:'Cold Brew Affogato',price:'$12',desc:'Slow-churned vanilla bean scoop over house nitro cold brew.',img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'}
+  {name:'Midnight Fudge',cat:'fudge',price:'$14',desc:'Warm cast-iron 72% cocoa brownie, vanilla bean scoop & hot fudge pour.',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'},
+  {name:'Raspberry Velvet',cat:'fudge',price:'$16',desc:'Dark cocoa fudge topped with fresh raspberries and white chocolate shards.',img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'},
+  {name:'Brown Butter Pecan',cat:'fudge',price:'$15',desc:'Toasted Normandy brown butter brownie with caramelized pecans & sea salt.',img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80'},
+  {name:'Espresso Molten',cat:'cakes',price:'$15',desc:'Single-origin espresso-infused fudge cake with slow-churned sweet cream.',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'},
+  {name:'Salted Caramel Pour',cat:'cakes',price:'$16',desc:'Warm fudge cake drowned in flaky Maldon sea-salt caramel.',img:'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=600&q=80'},
+  {name:'White Choc Shavings',cat:'fudge',price:'$15',desc:'Double-dark brownie crowned with ivory curls and Madagascar vanilla.',img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80'},
+  {name:'Noir Tasting Flight',cat:'cakes',price:'$28',desc:'Four miniature cast-iron squares with three dipping sauces.',img:'https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=600&q=80'},
+  {name:'Cold Brew Affogato',cat:'drinks',price:'$12',desc:'Slow-churned vanilla bean scoop over house nitro cold brew.',img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'}
 ];
-const drawerBg=document.getElementById('drawerBg'),drawerTabs=document.getElementById('drawerTabs'),bagPill=document.getElementById('bagPill'),menuGrid=document.getElementById('menuGrid');
-let bagCount=0;
-menuGrid.innerHTML=MENU_ITEMS.map((item,i)=>`<div class="menu-card"><img class="menu-img" src="${item.img}" alt="${item.name}" loading="lazy"><div class="menu-info"><div class="menu-top"><span class="menu-name">${item.name}</span><span class="menu-price">${item.price}</span></div><p class="menu-desc">${item.desc}</p><button class="menu-add" data-idx="${i}">+ Add to Bag</button></div></div>`).join('');
-menuGrid.addEventListener('click',e=>{const b=e.target.closest('.menu-add');if(!b)return;bagCount++;bagPill.textContent='Bag: '+bagCount;b.textContent='Added ✓';b.classList.add('added');setTimeout(()=>{b.textContent='+ Add to Bag';b.classList.remove('added');},1100);});
+const drawerBg=document.getElementById('drawerBg'),drawerTabs=document.getElementById('drawerTabs'),bagPill=document.getElementById('bagPill'),bagBadge=document.getElementById('bagCountBadge'),menuGrid=document.getElementById('menuGrid');
+let bagCount=0,activeCat='all';
+function renderMenu(){
+  const list=activeCat==='all'?MENU_ITEMS:MENU_ITEMS.filter(x=>x.cat===activeCat);
+  menuGrid.innerHTML=list.map((item,i)=>`<div class="menu-card"><div class="menu-arch"><img class="menu-img" src="${item.img}" alt="${item.name}" loading="lazy"></div><div class="menu-info"><div class="menu-name">${item.name}</div><p class="menu-desc">${item.desc}</p><div class="menu-foot"><span class="menu-price">${item.price}</span><button class="menu-add" data-idx="${i}" aria-label="Add ${item.name} to bag">+</button></div></div></div>`).join('');
+}
+renderMenu();
+document.getElementById('menuCats').addEventListener('click',e=>{
+  const c=e.target.closest('.menu-cat');if(!c)return;
+  activeCat=c.dataset.cat;
+  document.querySelectorAll('.menu-cat').forEach(x=>x.classList.toggle('active',x===c));
+  renderMenu();
+});
+menuGrid.addEventListener('click',e=>{
+  const b=e.target.closest('.menu-add');if(!b)return;
+  bagCount++;bagPill.textContent='Bag: '+bagCount;bagBadge.textContent=bagCount;
+  bagBadge.classList.add('bump');setTimeout(()=>bagBadge.classList.remove('bump'),220);
+  b.textContent='✓';b.classList.add('added');setTimeout(()=>{b.textContent='+';b.classList.remove('added');},900);
+});
+document.getElementById('bagNav').addEventListener('click',()=>openDrawer('menu'));
+document.querySelectorAll('.s2 .tog button, .s2 .pill2').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.preventDefault();
+    const tog=btn.closest('.tog');
+    if(tog){tog.querySelectorAll('button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');}
+    else{openDrawer('menu');}
+  });
+});
 function openDrawer(tab){
   drawerBg.classList.add('open');
   mnav.classList.remove('open');menu.setAttribute('aria-expanded','false');
@@ -552,17 +619,25 @@ document.getElementById('saveGiftBtn').addEventListener('click',()=>{
 let isSignUp=false;
 function setAuthMode(signUp){
   isSignUp=signUp;
-  document.getElementById('authTitle').textContent=signUp?'Create Account':'Welcome Back';
-  document.getElementById('authSub').textContent=signUp?'Join Noir & Co for priority warm-batch pickups and gift tracking.':'Sign in to manage your fudge orders and saved gift boxes.';
-  document.getElementById('authSubmit').textContent=signUp?'Sign Up':'Log In';
-  document.getElementById('authToggleText').textContent=signUp?'Already have an account?':'New to Noir & Co?';
-  document.getElementById('authToggleBtn').textContent=signUp?'Log In':'Create an account';
+  document.getElementById('tabSignIn').classList.toggle('active',!signUp);
+  document.getElementById('tabSignUp').classList.toggle('active',signUp);
+  document.getElementById('authConfirmWrap').style.display=signUp?'flex':'none';
+  document.getElementById('authConfirm').required=signUp;
+  document.getElementById('authSubmit').textContent=signUp?'Sign Up':'Sign In';
+  document.getElementById('authForgot').style.display=signUp?'none':'block';
   document.getElementById('authMsg').textContent='';
 }
-document.getElementById('authToggleBtn').addEventListener('click',()=>setAuthMode(!isSignUp));
+document.getElementById('tabSignIn').addEventListener('click',()=>setAuthMode(false));
+document.getElementById('tabSignUp').addEventListener('click',()=>setAuthMode(true));
+document.getElementById('authForgot').addEventListener('click',e=>{e.preventDefault();document.getElementById('authMsg').textContent='Password reset link sent to your email.';});
+document.querySelectorAll('.auth-soc-btn').forEach(b=>b.addEventListener('click',()=>{document.getElementById('authMsg').textContent='Continuing with '+b.dataset.soc+'...';}));
 document.getElementById('authForm').addEventListener('submit',e=>{
   e.preventDefault();
   const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPass').value;
+  if(isSignUp && pass!==document.getElementById('authConfirm').value){
+    document.getElementById('authMsg').textContent='Passwords do not match.';return;
+  }
   document.getElementById('authMsg').textContent=(isSignUp?'Account created for ':'Signed in as ')+email+' ✓';
 });
 })();
