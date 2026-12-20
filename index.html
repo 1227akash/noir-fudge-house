@@ -194,8 +194,10 @@ a{color:inherit;text-decoration:none}
 .menu-desc{font-size:12px;opacity:.72;line-height:1.4;flex:1;margin-bottom:6px}
 .menu-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
 .menu-price{font-size:14px;font-weight:600;color:var(--panel)}
-.menu-add{width:34px;height:34px;border-radius:50%;background:var(--tan);color:var(--milk);display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}
-.menu-add.added{background:var(--green)}
+.menu-stepper{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:1px solid rgba(36,22,15,.15);border-radius:999px;padding:3px 6px}
+.menu-stepper button{width:26px;height:26px;border-radius:50%;background:var(--tan);color:var(--milk);font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s ease,background-color .2s ease}
+.menu-stepper button:active{transform:scale(.9)}
+.menu-stepper span{min-width:18px;text-align:center;font-size:13px;font-weight:600;color:var(--ink)}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .info-card{background:#fff;border-radius:16px;padding:20px;border:1px solid rgba(36,22,15,.08)}
 .info-card h3{font-family:"Libre Caslon Text",Georgia,serif;font-size:20px;font-weight:400;margin-bottom:8px;color:var(--panel)}
@@ -246,6 +248,15 @@ a{color:inherit;text-decoration:none}
 .bill-box{background:var(--cream);padding:16px 18px;border-radius:16px;border:1px solid rgba(36,22,15,.1)}
 .bill-line{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
 .bill-total{display:flex;justify-content:space-between;font-size:17px;font-weight:600;color:var(--panel);padding-top:8px;margin-top:8px;border-top:1px solid rgba(36,22,15,.15)}
+.order-celebrate{margin-top:16px;padding:22px 18px;border-radius:18px;background:linear-gradient(135deg,var(--cocoa),var(--panel));color:var(--milk);text-align:center;position:relative;overflow:hidden;animation:popIn .4s cubic-bezier(.16,1,.3,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.order-check{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--milk);font-size:24px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.order-celebrate h3{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px;font-weight:400;margin-bottom:6px}
+.order-celebrate p{font-size:13px;opacity:.88;line-height:1.5}
+.confetti-dot{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:burst .7s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.3)}}
+.bag-gallery{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bag-gallery img{width:100%;height:110px;object-fit:cover;border-radius:14px;border:1px solid rgba(36,22,15,.08)}
 @media (max-width:600px){.drawer-head{padding:14px 16px}.drawer-body{padding:18px 16px}}
 </style>
 </head>
@@ -598,7 +609,11 @@ const MENU_ITEMS=[
   {name:'Salted Caramel Pour',cat:'cakes',price:'$16',desc:'Warm fudge cake drowned in flaky Maldon sea-salt caramel.',img:'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=600&q=80'},
   {name:'White Choc Shavings',cat:'fudge',price:'$15',desc:'Double-dark brownie crowned with ivory curls and Madagascar vanilla.',img:'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80'},
   {name:'Noir Tasting Flight',cat:'cakes',price:'$28',desc:'Four miniature cast-iron squares with three dipping sauces.',img:'https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=600&q=80'},
-  {name:'Cold Brew Affogato',cat:'drinks',price:'$12',desc:'Slow-churned vanilla bean scoop over house nitro cold brew.',img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'}
+  {name:'Cold Brew Affogato',cat:'drinks',price:'$12',desc:'Slow-churned vanilla bean scoop over house nitro cold brew.',img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'},
+  {name:'Hazelnut Praline',cat:'fudge',price:'$16',desc:'Roasted Piedmont hazelnut praline folded into warm dark fudge.',img:'https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=600&q=80'},
+  {name:'Red Velvet Fudge',cat:'cakes',price:'$17',desc:'Velvet cocoa sponge layered with cream cheese frosting & fudge.',img:'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=600&q=80'},
+  {name:'Spiced Hot Cocoa',cat:'drinks',price:'$9',desc:'Melted 72% dark chocolate whisked with cinnamon & steamed milk.',img:'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80'},
+  {name:'Matcha White Fudge',cat:'fudge',price:'$16',desc:'Ceremonial Uji matcha swirl over ivory white chocolate fudge.',img:'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80'}
 ];
 const drawerBg=document.getElementById('drawerBg'),drawerTabs=document.getElementById('drawerTabs'),bagPill=document.getElementById('bagPill'),bagBadge=document.getElementById('bagCountBadge'),menuGrid=document.getElementById('menuGrid'),bagContent=document.getElementById('bagContent');
 const itemModalBg=document.getElementById('itemModalBg');
@@ -617,14 +632,15 @@ function addToBag(item){
 }
 function renderBag(){
   const entries=Object.values(bag);
-  if(!entries.length){bagContent.innerHTML='<p class="d-sub">Your bag is empty. Add your favourite fudge from the Menu.</p>';return;}
+  const gallery=`<div class="bag-gallery"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&q=80" alt="Warm Fudge"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&q=80" alt="Berry Dessert"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80" alt="Coffee & Bakery"></div>`;
+  if(!entries.length){bagContent.innerHTML='<p class="d-sub">Your bag is empty. Add your favourite fudge from the Menu.</p>'+gallery;return;}
   let sub=0;
   const rows=entries.map(({item,qty})=>{
     const p=parseFloat(item.price.replace('$',''))*qty;sub+=p;
     return `<div class="bag-row"><div class="bag-row-info"><div class="bag-row-name">${item.name}</div><div class="bag-row-price">${item.price} each · $${p.toFixed(2)}</div></div><div class="bag-qty"><button data-act="dec" data-name="${item.name}">−</button><span>${qty}</span><button data-act="inc" data-name="${item.name}">+</button></div></div>`;
   }).join('');
   const tax=sub*0.05,tot=sub+tax;
-  bagContent.innerHTML=`<div class="bag-list">${rows}</div><div class="bill-box"><div class="bill-line"><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div><div class="bill-line"><span>Bakery Tax (5%)</span><span>$${tax.toFixed(2)}</span></div><div class="bill-total"><span>Total Bill</span><span>$${tot.toFixed(2)}</span></div></div><button class="d-btn" id="placeOrderBtn">Place Order · $${tot.toFixed(2)}</button><div class="d-msg" id="orderMsg"></div>`;
+  bagContent.innerHTML=`<div class="bag-list">${rows}</div><div class="bill-box"><div class="bill-line"><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div><div class="bill-line"><span>Bakery Tax (5%)</span><span>$${tax.toFixed(2)}</span></div><div class="bill-total"><span>Total Bill</span><span>$${tot.toFixed(2)}</span></div></div><button class="d-btn" id="placeOrderBtn">Place Order · $${tot.toFixed(2)}</button><div id="orderResult"></div>`+gallery;
 }
 renderBag();
 bagContent.addEventListener('click',e=>{
@@ -633,16 +649,28 @@ bagContent.addEventListener('click',e=>{
     const n=b.dataset.name;
     if(b.dataset.act==='inc')bag[n].qty++;
     else{bag[n].qty--;if(bag[n].qty<=0)delete bag[n];}
-    syncBagUI();return;
+    syncBagUI();renderMenu();return;
   }
   if(e.target.id==='placeOrderBtn'){
-    document.getElementById('orderMsg').textContent='Order placed! Your warm batch is being prepared ✓';
-    bag={};setTimeout(syncBagUI,1400);
+    const res=document.getElementById('orderResult');
+    res.innerHTML='<div class="order-celebrate" id="celBox"><div class="order-check">✓</div><h3>Thank You for Your Order!</h3><p>Your warm cast-iron Noir &amp; Co batch is being crafted fresh. We appreciate you!</p></div>';
+    const box=document.getElementById('celBox');
+    const cols=['#B78D63','#F7F2EA','#AB7F56','#75272F'];
+    for(let i=0;i<18;i++){
+      const d=document.createElement('span');d.className='confetti-dot';
+      const a=(i/18)*Math.PI*2,r=60+Math.random()*70;
+      d.style.cssText=`left:50%;top:40%;background:${cols[i%cols.length]};--tx:${Math.cos(a)*r}px;--ty:${Math.sin(a)*r}px`;
+      box.appendChild(d);
+    }
+    bag={};setTimeout(()=>{syncBagUI();renderMenu();},2400);
   }
 });
 function renderMenu(){
   const list=activeCat==='all'?MENU_ITEMS:MENU_ITEMS.filter(x=>x.cat===activeCat);
-  menuGrid.innerHTML=list.map((item,i)=>`<div class="menu-card" data-name="${item.name}"><div class="menu-arch"><img class="menu-img" src="${item.img}" alt="${item.name}" loading="lazy"></div><div class="menu-info"><div class="menu-name">${item.name}</div><p class="menu-desc">${item.desc}</p><div class="menu-foot"><span class="menu-price">${item.price}</span><button class="menu-add" data-name="${item.name}" aria-label="Add ${item.name} to bag">+</button></div></div></div>`).join('');
+  menuGrid.innerHTML=list.map(item=>{
+    const q=bag[item.name]?bag[item.name].qty:0;
+    return `<div class="menu-card" data-name="${item.name}"><div class="menu-arch"><img class="menu-img" src="${item.img}" alt="${item.name}" loading="lazy"></div><div class="menu-info"><div class="menu-name">${item.name}</div><p class="menu-desc">${item.desc}</p><div class="menu-foot"><span class="menu-price">${item.price}</span><div class="menu-stepper"><button data-step="dec" data-name="${item.name}" aria-label="Remove one">−</button><span>${q}</span><button data-step="inc" data-name="${item.name}" aria-label="Add one">+</button></div></div></div></div>`;
+  }).join('');
 }
 renderMenu();
 document.getElementById('menuCats').addEventListener('click',e=>{
@@ -652,11 +680,12 @@ document.getElementById('menuCats').addEventListener('click',e=>{
   renderMenu();
 });
 menuGrid.addEventListener('click',e=>{
-  const b=e.target.closest('.menu-add');
-  if(b){
-    const item=MENU_ITEMS.find(x=>x.name===b.dataset.name);if(!item)return;
-    addToBag(item);
-    b.textContent='✓';b.classList.add('added');setTimeout(()=>{b.textContent='+';b.classList.remove('added');},900);
+  const s=e.target.closest('button[data-step]');
+  if(s){
+    const item=MENU_ITEMS.find(x=>x.name===s.dataset.name);if(!item)return;
+    if(s.dataset.step==='inc'){addToBag(item);}
+    else if(bag[item.name]){bag[item.name].qty--;if(bag[item.name].qty<=0)delete bag[item.name];syncBagUI();}
+    renderMenu();
     return;
   }
   const card=e.target.closest('.menu-card');
