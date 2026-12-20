@@ -223,6 +223,29 @@ a{color:inherit;text-decoration:none}
 .auth-social{display:flex;justify-content:center;gap:18px}
 .auth-soc-btn{width:34px;height:34px;border-radius:50%;background:rgba(58,29,17,.35);color:var(--milk);font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
 .auth-box .d-msg{color:#f5e9d9;text-align:center}
+/* item detail popup */
+.item-modal-bg{position:fixed;inset:0;z-index:30;background:rgba(20,10,6,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.item-modal-bg.open{opacity:1;pointer-events:auto}
+.item-modal{width:min(400px,100%);background:var(--milk);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);position:relative;transform:scale(.95);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.item-modal-bg.open .item-modal{transform:scale(1)}
+.item-modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(247,242,234,.92);color:var(--ink);font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.item-modal-img{width:100%;height:210px;object-fit:cover;display:block;background:var(--cocoa)}
+.item-modal-body{padding:20px}
+.item-modal-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.item-modal-title{font-family:"Libre Caslon Text",Georgia,serif;font-size:24px;font-weight:400}
+.item-modal-price{font-size:18px;font-weight:600;color:var(--panel)}
+.item-modal-desc{font-size:14px;line-height:1.55;opacity:.82;margin-bottom:16px}
+/* bag & bill */
+.bag-list{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.bag-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:12px 14px;border-radius:14px;border:1px solid rgba(36,22,15,.08)}
+.bag-row-info{flex:1}
+.bag-row-name{font-family:"Libre Caslon Text",Georgia,serif;font-size:16px}
+.bag-row-price{font-size:13px;opacity:.75}
+.bag-qty{display:flex;align-items:center;gap:8px}
+.bag-qty button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(36,22,15,.22);font-weight:600;display:flex;align-items:center;justify-content:center}
+.bill-box{background:var(--cream);padding:16px 18px;border-radius:16px;border:1px solid rgba(36,22,15,.1)}
+.bill-line{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.bill-total{display:flex;justify-content:space-between;font-size:17px;font-weight:600;color:var(--panel);padding-top:8px;margin-top:8px;border-top:1px solid rgba(36,22,15,.15)}
 @media (max-width:600px){.drawer-head{padding:14px 16px}.drawer-body{padding:18px 16px}}
 </style>
 </head>
@@ -304,6 +327,7 @@ a{color:inherit;text-decoration:none}
         <button class="drawer-tab" data-tab="gifts">Gifts</button>
         <button class="drawer-tab" data-tab="visit">Visit</button>
         <button class="drawer-tab" data-tab="login">Log In</button>
+        <button class="drawer-tab" data-tab="bag">Bag</button>
       </div>
       <div class="drawer-right">
         <span class="bag-pill" id="bagPill">Bag: 0</span>
@@ -377,6 +401,25 @@ a{color:inherit;text-decoration:none}
           </div>
         </div>
       </div>
+      <div class="drawer-panel" id="tab-bag">
+        <h2 class="d-title">Your Bag &amp; Bill</h2>
+        <p class="d-sub">Review your warm-batch selections before counter pickup or delivery.</p>
+        <div id="bagContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="item-modal-bg" id="itemModalBg" role="dialog" aria-modal="true" aria-label="Item details">
+  <div class="item-modal">
+    <button class="item-modal-close" id="itemModalClose" aria-label="Close">&times;</button>
+    <img class="item-modal-img" id="itemModalImg" src="" alt="">
+    <div class="item-modal-body">
+      <div class="item-modal-top">
+        <h3 class="item-modal-title" id="itemModalTitle"></h3>
+        <span class="item-modal-price" id="itemModalPrice"></span>
+      </div>
+      <p class="item-modal-desc" id="itemModalDesc"></p>
+      <button class="d-btn" id="itemModalAdd">Add to Bag</button>
     </div>
   </div>
 </div>
@@ -557,11 +600,49 @@ const MENU_ITEMS=[
   {name:'Noir Tasting Flight',cat:'cakes',price:'$28',desc:'Four miniature cast-iron squares with three dipping sauces.',img:'https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=600&q=80'},
   {name:'Cold Brew Affogato',cat:'drinks',price:'$12',desc:'Slow-churned vanilla bean scoop over house nitro cold brew.',img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'}
 ];
-const drawerBg=document.getElementById('drawerBg'),drawerTabs=document.getElementById('drawerTabs'),bagPill=document.getElementById('bagPill'),bagBadge=document.getElementById('bagCountBadge'),menuGrid=document.getElementById('menuGrid');
-let bagCount=0,activeCat='all';
+const drawerBg=document.getElementById('drawerBg'),drawerTabs=document.getElementById('drawerTabs'),bagPill=document.getElementById('bagPill'),bagBadge=document.getElementById('bagCountBadge'),menuGrid=document.getElementById('menuGrid'),bagContent=document.getElementById('bagContent');
+const itemModalBg=document.getElementById('itemModalBg');
+let bag={},activeCat='all',modalItem=null;
+function totalQty(){return Object.values(bag).reduce((s,x)=>s+x.qty,0);}
+function syncBagUI(){
+  const q=totalQty();
+  bagPill.textContent='Bag: '+q;bagBadge.textContent=q;
+  bagBadge.classList.add('bump');setTimeout(()=>bagBadge.classList.remove('bump'),220);
+  renderBag();
+}
+function addToBag(item){
+  if(!bag[item.name])bag[item.name]={item,qty:0};
+  bag[item.name].qty++;
+  syncBagUI();
+}
+function renderBag(){
+  const entries=Object.values(bag);
+  if(!entries.length){bagContent.innerHTML='<p class="d-sub">Your bag is empty. Add your favourite fudge from the Menu.</p>';return;}
+  let sub=0;
+  const rows=entries.map(({item,qty})=>{
+    const p=parseFloat(item.price.replace('$',''))*qty;sub+=p;
+    return `<div class="bag-row"><div class="bag-row-info"><div class="bag-row-name">${item.name}</div><div class="bag-row-price">${item.price} each · $${p.toFixed(2)}</div></div><div class="bag-qty"><button data-act="dec" data-name="${item.name}">−</button><span>${qty}</span><button data-act="inc" data-name="${item.name}">+</button></div></div>`;
+  }).join('');
+  const tax=sub*0.05,tot=sub+tax;
+  bagContent.innerHTML=`<div class="bag-list">${rows}</div><div class="bill-box"><div class="bill-line"><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div><div class="bill-line"><span>Bakery Tax (5%)</span><span>$${tax.toFixed(2)}</span></div><div class="bill-total"><span>Total Bill</span><span>$${tot.toFixed(2)}</span></div></div><button class="d-btn" id="placeOrderBtn">Place Order · $${tot.toFixed(2)}</button><div class="d-msg" id="orderMsg"></div>`;
+}
+renderBag();
+bagContent.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');
+  if(b){
+    const n=b.dataset.name;
+    if(b.dataset.act==='inc')bag[n].qty++;
+    else{bag[n].qty--;if(bag[n].qty<=0)delete bag[n];}
+    syncBagUI();return;
+  }
+  if(e.target.id==='placeOrderBtn'){
+    document.getElementById('orderMsg').textContent='Order placed! Your warm batch is being prepared ✓';
+    bag={};setTimeout(syncBagUI,1400);
+  }
+});
 function renderMenu(){
   const list=activeCat==='all'?MENU_ITEMS:MENU_ITEMS.filter(x=>x.cat===activeCat);
-  menuGrid.innerHTML=list.map((item,i)=>`<div class="menu-card"><div class="menu-arch"><img class="menu-img" src="${item.img}" alt="${item.name}" loading="lazy"></div><div class="menu-info"><div class="menu-name">${item.name}</div><p class="menu-desc">${item.desc}</p><div class="menu-foot"><span class="menu-price">${item.price}</span><button class="menu-add" data-idx="${i}" aria-label="Add ${item.name} to bag">+</button></div></div></div>`).join('');
+  menuGrid.innerHTML=list.map((item,i)=>`<div class="menu-card" data-name="${item.name}"><div class="menu-arch"><img class="menu-img" src="${item.img}" alt="${item.name}" loading="lazy"></div><div class="menu-info"><div class="menu-name">${item.name}</div><p class="menu-desc">${item.desc}</p><div class="menu-foot"><span class="menu-price">${item.price}</span><button class="menu-add" data-name="${item.name}" aria-label="Add ${item.name} to bag">+</button></div></div></div>`).join('');
 }
 renderMenu();
 document.getElementById('menuCats').addEventListener('click',e=>{
@@ -571,12 +652,29 @@ document.getElementById('menuCats').addEventListener('click',e=>{
   renderMenu();
 });
 menuGrid.addEventListener('click',e=>{
-  const b=e.target.closest('.menu-add');if(!b)return;
-  bagCount++;bagPill.textContent='Bag: '+bagCount;bagBadge.textContent=bagCount;
-  bagBadge.classList.add('bump');setTimeout(()=>bagBadge.classList.remove('bump'),220);
-  b.textContent='✓';b.classList.add('added');setTimeout(()=>{b.textContent='+';b.classList.remove('added');},900);
+  const b=e.target.closest('.menu-add');
+  if(b){
+    const item=MENU_ITEMS.find(x=>x.name===b.dataset.name);if(!item)return;
+    addToBag(item);
+    b.textContent='✓';b.classList.add('added');setTimeout(()=>{b.textContent='+';b.classList.remove('added');},900);
+    return;
+  }
+  const card=e.target.closest('.menu-card');
+  if(card){
+    const item=MENU_ITEMS.find(x=>x.name===card.dataset.name);if(!item)return;
+    modalItem=item;
+    document.getElementById('itemModalImg').src=item.img;
+    document.getElementById('itemModalTitle').textContent=item.name;
+    document.getElementById('itemModalPrice').textContent=item.price;
+    document.getElementById('itemModalDesc').textContent=item.desc;
+    itemModalBg.classList.add('open');
+  }
 });
-document.getElementById('bagNav').addEventListener('click',()=>openDrawer('menu'));
+document.getElementById('itemModalClose').addEventListener('click',()=>itemModalBg.classList.remove('open'));
+itemModalBg.addEventListener('click',e=>{if(e.target===itemModalBg)itemModalBg.classList.remove('open');});
+document.getElementById('itemModalAdd').addEventListener('click',()=>{if(modalItem){addToBag(modalItem);itemModalBg.classList.remove('open');}});
+document.getElementById('bagNav').addEventListener('click',()=>openDrawer('bag'));
+bagPill.addEventListener('click',()=>openDrawer('bag'));
 document.querySelectorAll('.s2 .tog button, .s2 .pill2').forEach(btn=>{
   btn.addEventListener('click',e=>{
     e.preventDefault();
