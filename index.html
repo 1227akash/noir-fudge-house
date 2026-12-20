@@ -514,7 +514,7 @@ menuGrid.innerHTML=MENU_ITEMS.map((item,i)=>`<div class="menu-card"><img class="
 menuGrid.addEventListener('click',e=>{const b=e.target.closest('.menu-add');if(!b)return;bagCount++;bagPill.textContent='Bag: '+bagCount;b.textContent='Added ✓';b.classList.add('added');setTimeout(()=>{b.textContent='+ Add to Bag';b.classList.remove('added');},1100);});
 function openDrawer(tab){
   drawerBg.classList.add('open');
-  mnav.classList.remove('open');mb.setAttribute('aria-expanded','false');
+  mnav.classList.remove('open');menu.setAttribute('aria-expanded','false');
   drawerTabs.querySelectorAll('.drawer-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
   document.querySelectorAll('.drawer-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+tab));
 }
